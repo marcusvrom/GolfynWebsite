@@ -1,4 +1,4 @@
-export const CAPITULOS=[['capa','Capa'],['toque','O toque'],['magicas','Mágicas'],['talo','No talo'],['elenco','Elenco'],['campos','Campos'],['putz','Putz'],['treino','Em construção'],['jogar','Sua vez']];
+export const CAPITULOS=[['capa','Início'],['toque','Tacos'],['magicas','Mágicas'],['talo','No talo'],['elenco','Elenco'],['campos','Campos'],['putz','Putz'],['treino','Clube'],['jogar','Jogar']];
 export const MAGICAS=[
  {id:'re',nome:'Ré',cor:'#3CC8F0',txt:'Passa do buraco, patina no lugar e volta rolando. Quanto mais embaixo você toca na bola, mais ela volta.'},
  {id:'meteoro',nome:'Meteoro',cor:'#FF3B2F',txt:'Sobe, para no ar e desaba reto. Crava onde bater e abre uma cratera. Se o copo estiver perto, a cratera engole.'},
@@ -16,3 +16,5 @@ export const CAMPOS=[
  {id:'neon',nome:'Cidade Neon',txt:'Telhados, letreiros e trilhos de luz que carregam a bola pela noite.',est:'Em desenho'},
  {id:'baia',nome:'Baía Lunar',txt:'Praia com a lua perto demais. A gravidade é menor e a maré muda o campo a cada rodada.',est:'Em desenho'}];
 export const PUTZ=[['putz-ri','Essa foi para outro fuso.'],['putz-olha','Recalculando a rota.'],['putz-ri','Foi buscar peixe.'],['putz-susto','A grama sentiu.'],['putz-olha','Atalho por dentro? Hoje não.'],['putz-chora','Faltou só tudo.'],['putz-ok','Tá, agora vai. Mira no meio e respira.']];
+
+export const BATE=.10;
