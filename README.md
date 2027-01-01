@@ -24,11 +24,14 @@ npm run preview
 | Mágicas, elenco, campos, falas do Putz | `src/dados.js` |
 | Ilhas, trajetória e câmera | `src/cena.js` |
 | Laboratório do toque | `src/toque.js` |
-| Cores, tamanhos, celular | `src/estilo.css` |
+| Cores, tamanhos, celular | `src/estilo.css` e `src/pinball.css` |
+| Looks e mascotes | `src/elenco.js` e `public/img/pinball.webp` |
 
 `src/motor/` e `public/demo/` são **gerados** a partir do projeto do jogo. Não edite aqui: mude no jogo e rode `sh tools/sincroniza.sh caminho/do/jogo`.
 
 ## Decisões
+
+**Circuito Pinball.** Capa, elenco e Clube reutilizam a mesma prancha de 1672 × 941. Se a arte mudar, ajuste as janelas e os contornos SVG em `src/elenco.js` e as colunas de `#atalhos` em `src/pinball.css`.
 
 **Rolagem nativa por baixo.** A rolagem vertical desloca os capítulos na horizontal. Ao terminar o gesto, o conteúdo se alinha à tela. O menu inferior também abre a lista de capítulos no celular.
 
@@ -43,6 +46,7 @@ npm run preview
 ## Verificação rápida
 
 - Abra a capa e teste a alternância entre ilustração e 3D. Use a roda, as setas e o índice de capítulos.
+- Na capa, selecione cada dupla. Confira o nome, o mascote e a troca entre visual original e Circuito Pinball.
 - Em Tacos, mova o ponto de contato com o mouse ou as setas e troque de taco. Confira os gráficos e as medidas.
 - Troque as cinco mágicas, pause os vídeos e confira os dois momentos em No talo.
 - No Clube, alterne entre a praça, os looks e os tacos Pista Veloz. São conceitos para a versão de PC.
