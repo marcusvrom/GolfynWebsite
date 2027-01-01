@@ -1,0 +1,25 @@
+{
+ "destaque": {
+  "titulo": "Temporada 01: Decolagem",
+  "texto": "Três buracos, até três pessoas por sala e a praça aberta.",
+  "imagem": "destaque.jpg",
+  "link": "https://marcusvrom.github.io/GolfynWebsite/"
+ },
+ "lista": [
+  {
+   "titulo": "Online no ar: grupo, salas e praça",
+   "data": "01/01",
+   "link": "https://marcusvrom.github.io/GolfynWebsite/"
+  },
+  {
+   "titulo": "Conta com apelido e senha, sem e-mail",
+   "data": "01/01",
+   "link": "https://marcusvrom.github.io/GolfynWebsite/conta/"
+  },
+  {
+   "titulo": "Coleção Circuito Pinball na loja",
+   "data": "01/01",
+   "link": "https://marcusvrom.github.io/GolfynWebsite/"
+  }
+ ]
+}

@@ -16,11 +16,26 @@ npm run preview
 - No GitHub: Settings, Pages, Source: GitHub Actions. Todo envio à `main` publica.
 - `…/#jogar` leva ao capítulo final, `…/#demo` abre a demo direto e `…/demo/` é a demo sozinha.
 
+## Baixar e criar conta
+
+`conta/` é a página de download e de conta. Ela fala direto com o servidor do jogo, no endereço que está em `public/baixar/versao.json`: cria a conta, mostra o código de recuperação e troca a senha de quem esqueceu. Nada passa pelo GitHub.
+
+`public/baixar/` é o que o launcher lê:
+
+| Arquivo | O que é | Quem escreve |
+|---|---|---|
+| `versao.json` | Versão atual, endereço do ZIP e a soma de cada arquivo | `launcher/publica.sh`, no GolfynGame |
+| `GolfynLauncher.exe` | O launcher que a pessoa baixa | `launcher/publica.sh` |
+| `novidades.json`, `destaque.jpg` | As notícias da primeira tela | Você, à mão. Até quatro linhas |
+
+Publique versão nova sempre pelo `publica.sh`: ele põe o ZIP no Release antes de o site apontar para ele. Mudou só um texto ou uma notícia? `git push` basta.
+
 ## Onde mexer
 
 | Quero mudar | Arquivo |
 |---|---|
 | Textos das seções | `index.html` |
+| Página de conta e download | `conta/index.html`, `src/conta.js`, `src/conta.css` |
 | Mágicas, elenco, campos, falas do Putz | `src/dados.js` |
 | Ilhas, trajetória e câmera | `src/cena.js` |
 | Laboratório do toque | `src/toque.js` |
@@ -49,7 +64,8 @@ npm run preview
 - Na capa, selecione cada dupla. Confira o nome, o mascote e a troca entre visual original e Circuito Pinball.
 - Em Tacos, mova o ponto de contato com o mouse ou as setas e troque de taco. Confira os gráficos e as medidas.
 - Troque as cinco mágicas, pause os vídeos e confira os dois momentos em No talo.
-- No Clube, alterne entre a praça, os looks e os tacos Pista Veloz. São conceitos para a versão de PC.
+- No Clube, alterne entre a praça, os looks e os tacos Pista Veloz. As imagens são conceituais; os recursos já estão na pré-alfa de PC.
+- Em `conta/`, confira o estado do servidor, as duas abas e o download. Criar conta de verdade grava no servidor publicado.
 - Abra a demo pelo botão e pelo link compartilhado, inicie a partida e volte ao site.
 
 ## Licenças
