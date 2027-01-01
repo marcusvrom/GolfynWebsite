@@ -322,29 +322,6 @@ section[inert] > * {
   pointer-events: none;
   transition: opacity 0.25s;
 }
-.arte img {
-  position: absolute;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 75% 24%;
-}
-.arte:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(102deg, #ffdc2a 0%, #ffdb28 32%, #ffdb28c7 41%, transparent 54%);
-}
-#capa:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(#ec7c1373 20%, transparent 23%) 0 0/10px 10px;
-  mask-image: linear-gradient(112deg, #000, transparent 32%), linear-gradient(35deg, #000, transparent 27%);
-  pointer-events: none;
-}
 .com3d .arte {
   opacity: 0;
 }
@@ -569,65 +546,6 @@ section[inert] > * {
 }
 #magB button[aria-pressed='true'] {
   color: var(--i);
-}
-#elenco {
-  align-items: flex-end;
-  padding-bottom: 0;
-}
-#elenco .txt {
-  flex: 0.72 1 0;
-  align-self: center;
-}
-.gente {
-  flex: 1.5 1 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: 100%;
-}
-.gente button {
-  flex: 1 1 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  height: min(64vh, 30vw);
-  display: block;
-  transition:
-    translate 0.25s cubic-bezier(0.2, 1.5, 0.4, 1),
-    scale 0.25s,
-    filter 0.2s;
-  filter: brightness(0.62) saturate(0.7);
-  transform-origin: 50% 100%;
-}
-.gente img {
-  height: 100%;
-  width: auto;
-  display: block;
-  position: relative;
-  left: 50%;
-  translate: -50%;
-}
-.gente button[aria-pressed='true'] {
-  filter: none;
-  scale: 1.12;
-  z-index: 2;
-}
-.gente button:hover {
-  filter: none;
-}
-#eleT {
-  display: grid;
-  gap: 7px;
-}
-#eleT b {
-  font: 400 clamp(30px, 5vh, 46px)/1 Arr;
-  text-transform: uppercase;
-  color: var(--c);
-}
-#eleT span {
-  border-top: 3px dashed var(--m);
-  padding-top: 8px;
 }
 #campos {
   flex-direction: column;
@@ -1014,8 +932,7 @@ html:has(dialog[open]) {
   }
   .txt,
   .lab,
-  .tela,
-  .gente {
+  .tela {
     flex: none !important;
   }
   .papel {
@@ -1027,17 +944,6 @@ html:has(dialog[open]) {
     padding: 0 4vw 2vh;
     gap: 1.7vh;
     align-items: center;
-  }
-  .arte img {
-    width: 100%;
-    height: 64%;
-    object-position: 81% 24%;
-  }
-  .arte:after {
-    background: linear-gradient(178deg, transparent 39%, #ffda25 60%);
-  }
-  #capa:before {
-    mask-image: linear-gradient(35deg, #000, transparent 27%), linear-gradient(-35deg, #000, transparent 22%);
   }
   .logo {
     width: min(100%, 540px);
@@ -1103,27 +1009,6 @@ html:has(dialog[open]) {
     border-width: 4px;
     box-shadow: 7px 7px 0 var(--i);
     width: 100%;
-  }
-  #elenco {
-    padding-bottom: 0;
-  }
-  #elenco .txt {
-    align-self: stretch;
-  }
-  .gente {
-    height: auto;
-  }
-  .gente button {
-    height: min(32vh, 41vw);
-  }
-  .gente button[aria-pressed='true'] {
-    scale: 1.08;
-  }
-  #elenco {
-    justify-content: space-evenly;
-  }
-  .gente {
-    padding-left: 12px;
   }
   #jogar {
     justify-content: flex-start;
@@ -1319,9 +1204,6 @@ html:has(dialog[open]) {
   .fala {
     padding: 6px;
   }
-  #eleT b {
-    font-size: 24px;
-  }
   .vai.grande {
     padding: 9px 14px;
     font-size: 20px;
@@ -1375,35 +1257,7 @@ html:has(dialog[open]) {
 [hidden] {
   display: none !important;
 }
-/* Considere as áreas ocupadas pelo cabeçalho e pela navegação. */
-#elenco {
-  padding-bottom: 14px;
-}
-.gente {
-  width: 100%;
-  padding-left: 0;
-}
-.gente img {
-  max-width: 128%;
-  object-fit: contain;
-  object-position: bottom;
-  pointer-events: none;
-}
-#elenco .txt {
-  flex-shrink: 0;
-}
 @media (max-aspect-ratio: 1.18) and (max-width: 900px) {
-  .arte img {
-    top: 4.5vh;
-    height: 60%;
-    mask-image: linear-gradient(transparent, #000 5%);
-  }
-  .gente button {
-    height: min(30vh, 38vw);
-  }
-  .gente img {
-    max-width: 120%;
-  }
   #jogar {
     padding-top: 78px;
   }
@@ -1412,10 +1266,6 @@ html:has(dialog[open]) {
   :root {
     --h2: 25px;
     --reg: 50px;
-  }
-  #capa .arte img {
-    top: 7vh;
-    height: 57%;
   }
   .txt,
   .bolsa {
@@ -1497,20 +1347,8 @@ html:has(dialog[open]) {
   .tela figcaption {
     font-size: 12px;
   }
-  #eleT b {
-    font-size: 20px;
-  }
   #putz .nota {
     display: none;
-  }
-  #elenco .txt {
-    flex: 1;
-  }
-  #elenco .gente {
-    height: 96%;
-  }
-  .gente button {
-    height: min(51vh, 28vw);
   }
 }
 @media (min-aspect-ratio: 1.18) and (max-height: 345px) {

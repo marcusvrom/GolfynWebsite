@@ -8,15 +8,16 @@
       name="description"
       content="Jogue a demo grátis de Golfyn no navegador. Acerte no talo com a Vexa, experimente seis tacos e descubra cinco tacadas mágicas."
     />
-    <meta name="theme-color" content="#ffd52e" />
+    <meta name="theme-color" content="#fff8f3" />
     <meta property="og:title" content="Golfyn | Golfe mágico nas ilhas flutuantes" />
     <meta property="og:description" content="Jogue a demo no navegador e tente embocar de primeira." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%SITE%" />
-    <meta property="og:image" content="%SITE%social.jpg" />
+    <meta property="og:image" content="%SITE%img/pinball.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./img/putz-ok.webp" />
     <link rel="stylesheet" href="./src/estilo.css" />
+    <link rel="stylesheet" href="./src/pinball.css" />
   </head>
   <body class="nocomeco">
     <a class="pula" href="#demo" data-demo>Pular para a demo</a>
@@ -54,7 +55,10 @@
     </header>
     <main id="tira">
       <section id="capa">
-        <div class="arte" aria-hidden="true"><img src="./img/capa.webp" fetchpriority="high" alt="" /></div>
+        <div class="arte" aria-hidden="true">
+          <i class="orbita"></i><i class="faixa"></i>
+          <i class="brilho estrela-a"></i><i class="brilho estrela-b"></i><i class="brilho estrela-c"></i>
+        </div>
         <div class="logo">
           <h1><img src="./img/logo.webp" alt="Golfyn" width="749" height="284" /></h1>
           <h2>
@@ -78,6 +82,11 @@
             <b>✦</b>
             Solo
           </p>
+        </div>
+        <div class="turma">
+          <img src="./img/pinball.webp" fetchpriority="high" width="1672" height="941"
+            alt="Vexa, Tilt, Tia Nena e Lume com os mascotes da coleção Circuito Pinball" />
+          <div id="atalhos" role="group" aria-label="Conheça cada personagem"></div>
         </div>
         <a class="cola" href="#toque">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7 7-7M5 12l7 7 7-7" /></svg>
@@ -150,11 +159,19 @@
         </div>
       </section>
       <section id="elenco">
-        <div class="txt">
+        <div class="ficha">
           <h2>Escolha sua lenda.</h2>
-          <div class="papel" id="eleT" aria-live="polite"></div>
+          <div id="eleB" role="group" aria-label="Personagens"></div>
+          <div id="eleT" aria-live="polite"></div>
+          <button id="trocaLook" aria-controls="eleT retrato original">Ver original</button>
         </div>
-        <div class="gente" id="eleB" role="group" aria-label="Personagens"></div>
+        <figure class="dupla">
+          <svg id="retrato" role="img" aria-label="Visual da coleção Circuito Pinball">
+            <defs><clipPath id="recorte"><polygon /></clipPath></defs>
+            <image href="./img/pinball.webp" width="1672" height="941" clip-path="url(#recorte)" />
+          </svg>
+          <img id="original" alt="" hidden />
+        </figure>
       </section>
       <section id="campos">
         <div class="txt"><h2>Quatro ilhas. Zero grama verde.</h2></div>
@@ -177,20 +194,20 @@
       <section id="treino">
         <div class="txt">
           <p class="nota">Em desenvolvimento para PC</p>
-          <h2>O rolê começa na praça.</h2>
+          <h2>Do lobby pro campo.</h2>
           <div class="fila" id="clube" role="group" aria-label="Conheça os planos para o jogo">
             <button data-arte="praca" aria-pressed="true">Praça</button>
-            <button data-arte="looks" aria-pressed="false">Looks</button>
+            <button data-arte="pinball" aria-pressed="false">Looks</button>
             <button data-arte="veloz" aria-pressed="false">Skins de tacos</button>
           </div>
           <div id="planos" class="papel" aria-live="polite">
             <p>
-              Chame a turma pra um Rolê de três buracos. De 2 a 8 pessoas batem ao mesmo tempo. Seu amigo
-              deixou um trampolim no campo? Pode usar também.
+              No lobby, você poderá chamar até dois amigos pra jogar três buracos. Na praça, a ideia é
+              conhecer outros jogadores e espiar os looks da turma.
             </p>
             <p hidden>
-              Monte seu visual no inventário com roupas, acessórios e poses de vitória. A ideia é liberar
-              cosméticos na loja e no passe de batalha, sem bônus de força ou precisão.
+              Na coleção Circuito Pinball, cada lenda tem um visual próprio. A ideia é combinar roupas,
+              acessórios e mascotes no inventário, sem mudar a força ou a precisão.
             </p>
             <p hidden>
               Os seis tacos são de todo mundo. Na coleção Pista Veloz, a ideia é escolher uma skin avulsa ou

@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
 import { BATE, CAPITULOS, MAGICAS, ELENCO, CAMPOS, PUTZ } from './dados.js';
+import { montaElenco } from './elenco.js';
 import { criaToque } from './toque.js';
 const $ = (q) => document.querySelector(q),
   $$ = (q) => [...document.querySelectorAll(q)],
@@ -11,10 +12,6 @@ const $ = (q) => document.querySelector(q),
 // ---- conteudo
 $('#magB').innerHTML = MAGICAS.map(
   (m, i) => `<button data-i="${i}" style="--c:${m.cor}" aria-pressed="false">${m.nome}</button>`,
-).join('');
-$('#eleB').innerHTML = ELENCO.map(
-  (p, i) =>
-    `<button data-i="${i}" aria-pressed="false" aria-label="${p.nome}"><img src="${arq('img/' + p.id + '.webp')}" alt="" loading="lazy"></button>`,
 ).join('');
 $('#camB').innerHTML = CAMPOS.map(
   (c) =>
@@ -33,7 +30,7 @@ link('#lDobra', CONFIG.dobra);
 const mostra = $('#mostra');
 const descricoes = [
   mostra.alt,
-  'Vexa com três combinações de roupas',
+  'As quatro lendas e seus mascotes com os visuais Circuito Pinball',
   'Seis tacos com a skin quadriculada Pista Veloz',
 ];
 const abas = $$('#clube button');
@@ -87,20 +84,9 @@ function poeMagia(i) {
   video($('#magV'), m.id);
   toca('magia');
 }
-function poeElenco(i) {
-  const p = ELENCO[i];
-  $('#eleT').style.setProperty('--c', p.cor);
-  $('#eleT').innerHTML = `<b>${p.nome}</b>${p.quem}<span><strong>${p.poder}.</strong> ${p.faz}</span>`;
-  $$('#eleB button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  toca('clique');
-}
 $('#magB').onclick = (e) => {
   const b = e.target.closest('button');
   if (b) poeMagia(+b.dataset.i);
-};
-$('#eleB').onclick = (e) => {
-  const b = e.target.closest('button');
-  if (b) poeElenco(+b.dataset.i);
 };
 $('#taloB').onclick = (e) => {
   const b = e.target.closest('button');
@@ -626,7 +612,7 @@ addEventListener('message', (e) => {
 });
 // ---- Início
 poeMagia(0);
-poeElenco(0);
+montaElenco(ELENCO, arq, () => toca('clique'));
 mede();
 function destino() {
   const i = CAPITULOS.findIndex(([id]) => '#' + id === location.hash);
