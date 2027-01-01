@@ -1,6 +1,6 @@
 # Golfyn, o site
 
-Uma tacada que atravessa a página. A Vexa bate quando a rolagem começa, a bola quica uma vez por capítulo e cai no copo no último, onde a demo começa. Three.js e Vite, sem framework de interface.
+A capa ilustrada dá acesso à Vexa em 3D, às tacadas mágicas e à demo solo. Na viagem pelas ilhas, a bola quica uma vez por capítulo e cai no copo no último. Three.js e Vite, sem framework de interface.
 
 ```bash
 npm install
@@ -11,7 +11,7 @@ npm run preview
 
 ## Antes de divulgar
 
-- Links em `src/config.js`. Botão sem endereço não aparece. Sem Discord, o final avisa que o servidor está sendo montado.
+- Links em `src/config.js`. Botão sem endereço não aparece.
 - O endereço da prévia nas redes sociais vem de `SITE` em `vite.config.js`. Com domínio próprio: `SITE=https://seu.dominio/ npm run build`.
 - No GitHub: Settings, Pages, Source: GitHub Actions. Todo envio à `main` publica.
 - `…/#jogar` leva ao capítulo final, `…/#demo` abre a demo direto e `…/demo/` é a demo sozinha.
@@ -30,15 +30,23 @@ npm run preview
 
 ## Decisões
 
-**Rolagem nativa por baixo.** A altura da página vira posição horizontal. Roda, trackpad, teclado e toque funcionam sem capturar eventos.
+**Rolagem nativa por baixo.** A rolagem vertical desloca os capítulos na horizontal. Ao terminar o gesto, o conteúdo se alinha à tela. O menu inferior também abre a lista de capítulos no celular.
 
-**Tudo é função da rolagem.** Bola, câmera e balanço do taco saem de um número só (`u`, em capítulos). Voltar desfaz. Só a dança final e as fichas usam relógio.
+**Trajetória ligada à rolagem.** Bola, câmera e balanço do taco saem de um número só (`u`, em capítulos). Voltar desfaz. Só a dança final e as fichas usam relógio.
 
-**Física de verdade no laboratório.** O capítulo do toque chama o mesmo núcleo do jogo.
+**Física de verdade no laboratório.** Os seis tacos usam o núcleo do jogo. O putter rola no green. A linha tracejada representa o contato central com o taco selecionado.
 
-**Demo sob demanda.** O código da demo só baixa quando a pessoa clica. O modelo da Vexa é o mesmo arquivo do site, então já vem do cache.
+**Demo sob demanda.** O código da demo só baixa quando a pessoa clica. O modelo da Vexa é compartilhado com a cena do site. O botão de desafio compartilha o link para a demo solo ou permite copiá-lo.
 
-**Máquina fraca.** Se o quadro passa de 30 ms por muito tempo, a resolução cai em dois degraus. Sem WebGL, fica a arte de fundo.
+**Máquina fraca.** Se o quadro passa de 30 ms por muito tempo, a resolução cai em dois degraus. Sem WebGL 2, a página mantém a arte e oferece os vídeos no lugar da demo. Com movimento reduzido, a cena 3D só carrega se a pessoa pedir e os vídeos começam pausados.
+
+## Verificação rápida
+
+- Abra a capa e teste a alternância entre ilustração e 3D. Use a roda, as setas e o índice de capítulos.
+- Em Tacos, mova o ponto de contato com o mouse ou as setas e troque de taco. Confira os gráficos e as medidas.
+- Troque as cinco mágicas, pause os vídeos e confira os dois momentos em No talo.
+- No Clube, alterne entre a praça, os looks e os tacos Pista Veloz. São conceitos para a versão de PC.
+- Abra a demo pelo botão e pelo link compartilhado, inicie a partida e volte ao site.
 
 ## Licenças
 
