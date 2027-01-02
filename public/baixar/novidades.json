@@ -1,29 +1,24 @@
 {
  "destaque": {
   "titulo": "Temporada 01: Decolagem",
-  "texto": "Três buracos, até três pessoas por sala e a praça aberta.",
+  "texto": "Dezoito buracos, quatro personagens que crescem com você e o Golfyn Club.",
   "imagem": "destaque.jpg",
   "link": "https://marcusvrom.github.io/GolfynWebsite/"
  },
  "lista": [
   {
-   "titulo": "Sem ninguém online? Abra uma sala e jogue sozinho",
-   "data": "01/01",
+   "titulo": "Todo mundo recomeça do zero nesta versão",
+   "data": "02/01",
    "link": "https://marcusvrom.github.io/GolfynWebsite/"
   },
   {
-   "titulo": "Online no ar: grupo, salas e praça",
-   "data": "01/01",
+   "titulo": "Tutorial, Golfyn Club, conversa e ranques",
+   "data": "02/01",
    "link": "https://marcusvrom.github.io/GolfynWebsite/"
   },
   {
-   "titulo": "Conta com apelido e senha, sem e-mail",
-   "data": "01/01",
-   "link": "https://marcusvrom.github.io/GolfynWebsite/conta/"
-  },
-  {
-   "titulo": "Coleção Circuito Pinball na loja",
-   "data": "01/01",
+   "titulo": "Até 6 por sala, com nome, senha e modos",
+   "data": "02/01",
    "link": "https://marcusvrom.github.io/GolfynWebsite/"
   }
  ]
