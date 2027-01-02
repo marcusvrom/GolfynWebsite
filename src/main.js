@@ -1,3 +1,4 @@
+import { criaGaleria } from './galeria.js';
 import { CONFIG } from './config.js';
 import { CAPITULOS, MAGICAS, BURACOS, TELAS, PUTZ } from './dados.js';
 import { ELENCO } from './fichas.js';
@@ -15,7 +16,10 @@ const perfil = { le: (k) => { try { return localStorage.getItem('golfyn.' + k); 
 $('#abas').innerHTML = CAPITULOS.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('');
 $('#altura').innerHTML = CAPITULOS.map(() => '<div></div>').join('');
 for (const [q, u] of [['#lSteam', CONFIG.steam], ['#lDisc', CONFIG.discord], ['#lDobra', CONFIG.dobra]]) { const e = $(q); e.hidden = !u; if (u) e.href = u; }
-$('#eleB').innerHTML = ELENCO.map((f) => `<button aria-pressed="false"><img src="${arq(`img/rosto-${f.id}.webp`)}" alt="" width="240" height="240" loading="lazy"><span>${f.nome}</span></button>`).join('');
+const retrato = (f) => `<i class="retrato" data-id="${f.id}" aria-hidden="true"></i><span>${f.nome}</span>`;
+$('#eleB').innerHTML = ELENCO.map(f => `<button aria-pressed="false">${retrato(f)}</button>`).join('');
+$('#atalhos').innerHTML = ELENCO.map(f => `<a href="#elenco">${retrato(f)}</a>`).join('');
+const abreGaleria = criaGaleria();
 $('#magB').innerHTML = MAGICAS.map((m) => `<button style="--c:${m.cor}" aria-pressed="false" aria-label="${m.nome}"><i aria-hidden="true">${ICONES[m.id]}</i><span aria-hidden="true">${m.nome}</span></button>`).join('');
 $('#burB').innerHTML = BURACOS.map((b, i) => `<button aria-pressed="false"><img src="${arq(`telas/pista-${i}.webp`)}" alt="" width="640" height="224" loading="lazy"><span>${b.nome}<small>Par ${b.par}, ${b.metros} m</small></span></button>`).join('');
 $('#telB').innerHTML = TELAS.map((t) => `<button class="bt" aria-pressed="false">${t.nome}</button>`).join('');
@@ -33,7 +37,7 @@ function fala(t, s = 2.8) { balao.textContent = t; balao.classList.remove('on');
 
 // ---- personagem em campo: a escolha vale para o site inteiro, inclusive a cena do NO TALO
 function pintaQuem() {
-  const f = ELENCO[quem]; liga($$('#eleB button'), quem); const placa = $('.placa'); placa.firstElementChild.textContent = f.nome; placa.lastElementChild.textContent = f.apelido + ', ' + (look === 'pinball' ? f.pinball : f.look);
+  const f = ELENCO[quem]; $('#rostoGrande').dataset.id = f.id; liga($$('#eleB button'), quem); const placa = $('.placa'); placa.firstElementChild.textContent = f.nome; placa.lastElementChild.textContent = f.apelido + ', ' + (look === 'pinball' ? f.pinball : f.look);
   $('#eleA').textContent = f.apelido; $('#eleN').textContent = f.nome; $('#eleQ').textContent = f.quem; $('#nomao').textContent = f.nome.split(' ').pop(); corpo.style.setProperty('--c1', f.cor); corpo.style.setProperty('--c2', f.cor2);
   $('#eleL').innerHTML = [['original', f.look], ['pinball', f.pinball]].map(([k, n]) => `<button class="bt" data-look="${k}" aria-pressed="${look === k}">${n}</button>`).join('');
   $('#eleG').innerHTML = [['Comemora', 'Par'], ['Vitoria', 'Birdie'], ['Show', 'De primeira']].map(([c, n], i) => `<button data-clipe="${c}"><b>${n}</b>${f.gestos[i]}</button>`).join('');
@@ -42,12 +46,12 @@ let pedido = 0;
 async function escolhe(i, chega = true) {
   quem = (i + ELENCO.length) % ELENCO.length; look = 'original'; perfil.grava('quem', ELENCO[quem].id); pintaQuem(); balao.classList.remove('on'); if (!palco) return; const meu = ++pedido, f = ELENCO[quem];
   try {
-    const A = await (time[f.id] ||= criaAtleta3d(f)); if (meu !== pedido) return; await A.veste('original'); if (talo.viva) talo.corta(); P?.G.parent?.remove(P.G); P = A; giro.a = giro.vel = 0; jogada.larga();
+    const A = await (time[f.id] ||= criaAtleta3d(f)); if (meu !== pedido) return; await A.veste('original'); if (meu !== pedido) return; if (talo.viva) talo.corta(); P?.G.parent?.remove(P.G); P = A; giro.a = giro.vel = 0; jogada.larga();
     CAP[CAPITULOS[cap][0]]?.entra?.(true); if (chega && !calmo && /inicio|elenco/.test(CAPITULOS[cap][0])) { P.toca('Entrada', { fade: 0, uma: true }); P.E.teleporta(); }
   } catch (e) { delete time[f.id]; console.warn('Golfyn', e); avisa('Não deu para carregar ' + f.nome + '. Tente de novo.'); }
 }
 let criaAtleta3d = null;
-async function veste(n) { const f = ELENCO[quem], A = P; if (!A) return; toca('ui-equipa', 0.6); try { await A.veste(n); } catch { avisa('Não deu para carregar essa roupa.'); return; } if (A !== P) return; look = n; pintaQuem(); poePet(); if (!calmo) { A.toca('Vitoria', { uma: true, fade: 0.3 }); } }
+async function veste(n) { const f = ELENCO[quem], A = P; if (!A || A.F !== f) return; toca('ui-equipa', 0.6); try { await A.veste(n); } catch { avisa('Não deu para carregar essa roupa.'); return; } if (A !== P || ELENCO[quem] !== f) return; look = n; pintaQuem(); poePet(); if (!calmo) { A.toca('Vitoria', { uma: true, fade: 0.3 }); } }
 async function poePet() { for (const k in pet) pet[k].visible = false; if (look !== 'pinball' || !palco) return; const n = ELENCO[quem].pet.toLowerCase(); pet[n] ||= await criaPet3d(n); if (look === 'pinball' && ELENCO[quem].pet.toLowerCase() === n) { pet[n].visible = true; CAP.elenco.S.add(pet[n]); } }
 let criaPet3d = null;
 function cutuca() { if (!P) return; const c = ['Comemora', 'Vitoria'][(Math.random() * 2) | 0]; P.toca(c, { uma: true, fade: 0.3 }); fala(sorteia(P.F.lobby)); putz?.pula(); toca('ui-clique', 0.5); }
@@ -56,11 +60,26 @@ function cutuca() { if (!P) return; const c = ['Comemora', 'Vitoria'][(Math.rand
 /** Corpo parado, girando com o dedo, e volta a respirar quando o clipe acaba. */
 function posa(dt, base, y = 0) { giro.a += giro.vel * dt; giro.vel *= Math.exp(-4 * dt); giro.parado += dt; if (!giro.puxa && giro.parado > 2.5) { giro.a = ((giro.a + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI; giro.a *= Math.exp(-2.2 * dt); } P.G.rotation.y = base + giro.a; if (P.E.fim && P.E.atual !== 'Espera') P.toca('Espera', { fade: 0.5 }); P.chao(y); }
 const T0 = () => performance.now() / 1000;
+let inicio3d = false;
+$('#modoCapa').onclick = () => {
+  inicio3d = !inicio3d;
+  $('#inicio').classList.toggle('mostra3d', inicio3d);
+  $('#modoCapa').setAttribute('aria-pressed', inicio3d);
+  $('#modoCapa').textContent = inicio3d ? 'Ver ilustração' : 'Ver em 3D';
+  $('#ajuda').textContent = CAP.inicio.ajuda = inicio3d ? 'Clique na personagem / arraste para girar' : 'Escolha um retrato para abrir o elenco';
+  balao.classList.remove('on');
+  if (inicio3d) CAP.inicio.entra();
+  else palco.limpa();
+};
+$('#atalhos').onclick = e => {
+  const i = $$('#atalhos a').indexOf(e.target.closest('a'));
+  if (i >= 0 && i !== quem && !e.ctrlKey && !e.metaKey && !e.shiftKey) escolhe(i, false);
+};
 CAP.inicio = {
-  disco: 'madrugada', ajuda: 'Clique na personagem / arraste para girar',
-  entra() { if (!P) return; const m = palco.mundo('lobby'); this.y = m.c.alt(0, 0); this.m = m; m.S.add(P.G, putz.G); P.G.position.set(0, this.y, 0); P.G.rotation.y = 0; P.chao(this.y); P.rosto(null); P.toca('Espera', { fade: 0 }); P.E.teleporta(); this.solto = 9; },
+  disco: 'madrugada', ajuda: 'Escolha um retrato para abrir o elenco',
+  entra() { if (!P || !inicio3d) return; const m = palco.mundo('lobby'); this.y = m.c.alt(0, 0); this.m = m; m.S.add(P.G, putz.G); P.G.position.set(0, this.y, 0); P.G.rotation.y = 0; P.chao(this.y); P.rosto(null); P.toca('Espera', { fade: 0 }); P.E.teleporta(); this.solto = 9; },
   quadro(dt) {
-    const pe = palco.W / palco.H < 1, z = P.escala, t = T0(); palco.centro(pe ? 0.5 : 0.715, pe ? 0.33 : 0.5);
+    const pe = palco.W / palco.H < 1, z = P.escala, t = T0(); palco.centro(pe ? 0.5 : 0.715, pe ? 0.30 : 0.5);
     const d = pe ? 7.4 : 3.9 * Math.max(1, 1.5 / (palco.W / palco.H)); v3.set(Math.sin(t * 0.35) * 0.05, this.y + 0.98 * z + Math.sin(t * 0.5) * 0.02, d); alvoV.set(0, this.y + (pe ? 0.98 : 1.0) * z, 0); palco.poe(v3, alvoV, 34);
     posa(dt, -0.14, this.y); P.passo(dt, palco.traco(d), d); this.m.M.pano.rotation.y = Math.sin(t * 3) * 0.3;
     v3.set(pe ? 0.72 : 0.93, this.y + (pe ? 1.72 : 1.3), pe ? -0.2 : 0.1); putz.passo(dt, v3, palco.cam.position); palco.desenha(this.m.S, dt);
@@ -143,6 +162,7 @@ CAP.ilha = {
   },
   sai() { if (this.g) this.g.parent?.remove(this.g); if (this.m) this.m.M.feixe.visible = false; },
 };
+CAP.galeria = { disco: 'madrugada', ajuda: 'Clique no pôster para ampliar', entra: abreGaleria };
 CAP.clube = { disco: 'ilha', ajuda: 'Telas sem retoque' };
 CAP.baixar = { disco: 'madrugada', ajuda: 'Contas podem ser zeradas antes do lançamento', entra() { estado(); } };
 
@@ -174,7 +194,7 @@ addEventListener('keyup', (e) => { if (e.code === 'Space' && e.target === botao)
 function aparece(k) {
   if (k === cap) return; const antes = CAP[CAPITULOS[cap]?.[0]]; if (palco) { antes?.sai?.(); jogada.larga(); tinta.moedas.length = 0; } cap = k; const [id, nome] = CAPITULOS[k], c = CAP[id];
   secoes.forEach((s, i) => { s.classList.toggle('on', i === k); s.inert = i !== k; }); abas.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  corpo.dataset.cap = id; $('#menu span').textContent = nome; $('#ajuda').textContent = c.ajuda; $('#antes').disabled = k === 0; $('#depois').disabled = k === N - 1; balao.classList.remove('on'); tinta.comeca(); giro.a = giro.vel = 0; som.disco(c.disco); pintaSom(); if (palco) { palco.limpa(); c.entra?.(); } else if (id === 'baixar') c.entra();
+  corpo.dataset.cap = id; $('#menu span').textContent = nome; $('#ajuda').textContent = c.ajuda; $('#antes').disabled = k === 0; $('#depois').disabled = k === N - 1; balao.classList.remove('on'); tinta.comeca(); giro.a = giro.vel = 0; som.disco(c.disco); pintaSom(); if (palco) { palco.limpa(); c.entra?.(); } else if (id === 'baixar' || id === 'galeria') c.entra();
 }
 
 // ---- quadro a quadro
@@ -185,6 +205,7 @@ function quadro(ag) {
   if (tempoCorte) { const c = tempoCorte; c.t += dt; if (c.t >= 0.3 && c.troca) { const f = c.troca; c.troca = null; f(); } poeCorte(c.t / 0.6); if (c.t >= 0.6) { tempoCorte = null; poeCorte(0); } }
   else if (!saltando) { const f = u - Math.floor(u); poeCorte(calmo ? 0 : lim((f - 0.06) / 0.88)); aparece(lim(Math.round(u), 0, N - 1)); }
   const c = CAP[CAPITULOS[cap]?.[0]];
+  if (c === CAP.inicio && !inicio3d) return;
   if (palco && !semGL && c?.quadro && (P || c === CAP.ilha) && (c !== CAP.ilha || c.m)) {
     if (c !== CAP.ilha && !P.G.parent) c.entra(); c.quadro(dt, ag);
     if (balao.classList.contains('on')) { if (ag > falaAte || !P) balao.classList.remove('on'); else { P.cabeca(v3); v3.y += 0.3; const [x, y] = palco.tela(v3), w = balao.offsetWidth; balao.style.transform = `translate(${lim(x + 34, 10, innerWidth - w - 10)}px,${lim(y - 40, 74, innerHeight - 130)}px)`; } }
@@ -249,7 +270,13 @@ async function sobe() {
   const [{ T, V, criaPalco, criaAtleta }, { criaTalo }, { criaJogada }, { criaPutz }, { criaPet }] = await Promise.all([import('./palco.js'), import('./talo.js'), import('./jogada.js'), import('./putz.js'), import('./pet.js')]);
   v3 = new T.Vector3(); alvoV = new T.Vector3(); criaAtleta3d = criaAtleta; criaPet3d = criaPet; const pal = criaPalco($('#mundo')); pal.mede(); talo = criaTalo(pal, tinta); jogada = criaJogada(pal, tinta, toca, talo.pele); putz = criaPutz(); CAP.elenco.S = new T.Scene();
   fitas3d = (m, L) => { const G = new T.Group(), ms = []; for (const r of L) { const R = simular(m.c, [0, 0], lancar(r.taco, r.forca, r.cx, r.cy, 0, r.rumo, 'tee', 'talo', r.magia)), n = Math.max(1, (R.tr.length / 130) | 0), pts = R.tr.filter((_, i) => i % n === 0).map((p) => V(p[0], p[1] + 0.9, p[2])), c = new T.CatmullRomCurve3(pts, false, 'centripetal'); for (const [w, cor, lado] of [[1.25, '#17121f', T.BackSide], [0.78, r.cor, T.FrontSide]]) { const t = new T.Mesh(new T.TubeGeometry(c, 220, w, 7), new T.MeshBasicMaterial({ color: cor, side: lado, fog: false })); t.userData.n = t.geometry.index.count; G.add(t); ms.push(t); } } G.userData.anda = (t) => ms.forEach((o, i) => o.geometry.setDrawRange(0, ((o.userData.n * sua(0.5, 2.6, t - (i >> 1) * 0.5)) / 42 | 0) * 42)); return G; };
-  const A = await (time[ELENCO[quem].id] ||= criaAtleta(ELENCO[quem])); palco = pal; P = A; corpo.classList.remove('carregando'); corpo.classList.add('pronto'); CAP[CAPITULOS[cap][0]].entra?.();
+  // A pessoa pode escolher outro retrato enquanto o primeiro modelo carrega.
+  let A;
+  do {
+    const f = ELENCO[quem];
+    A = await (time[f.id] ||= criaAtleta(f));
+  } while (A.F.id !== ELENCO[quem].id);
+  palco = pal; P = A; corpo.classList.remove('carregando'); corpo.classList.add('pronto'); CAP[CAPITULOS[cap][0]].entra?.();
   // adianta o que vem a seguir, com a pessoa ainda na capa
   setTimeout(() => { if (cap === 0) palco.mundo(3); }, 2500);
 }

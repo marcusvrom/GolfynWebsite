@@ -1,6 +1,6 @@
 # Golfyn, o site
 
-Sete partes, uma por tela, com a cara da interface do jogo. O que aparece é o que o jogo entrega: modelos, física, mapas, som e telas vêm do GolfynGame. Three.js e Vite, sem framework de interface.
+Oito partes, uma por tela. A capa, os retratos e a galeria usam as ilustrações do Golfyn. Os modelos, a física, os mapas, o som e as telas vêm do GolfynGame. Three.js e Vite, sem framework de interface.
 
 ```bash
 npm install
@@ -14,7 +14,7 @@ npm run preview
 - Links em `src/config.js`. Botão sem endereço não aparece.
 - O endereço da prévia nas redes sociais vem de `SITE` em `vite.config.js`. Com domínio próprio: `SITE=https://seu.dominio/ npm run build`.
 - No GitHub: Settings, Pages, Source: GitHub Actions. Todo envio à `main` publica.
-- Cada parte tem endereço: `#inicio`, `#talo` (a demo), `#magicas`, `#elenco`, `#ilha`, `#clube`, `#baixar`. Os links antigos (`#demo`, `#jogar`, `demo/` e os outros) continuam valendo.
+- Cada parte tem endereço: `#inicio`, `#talo` (a demo), `#magicas`, `#elenco`, `#galeria`, `#ilha`, `#clube`, `#baixar`. Os links antigos (`#demo`, `#jogar`, `demo/` e os outros) continuam valendo.
 
 ## Baixar e criar conta
 
@@ -58,7 +58,9 @@ O script precisa de Python 3 com `numpy`, `soundfile` e `pillow`, e do `ffmpeg` 
 
 ## Decisões
 
-**Só o que existe.** Nada de arte conceitual nem de recurso prometido. O site antigo dava poderes ao elenco; no jogo a força é a mesma para todos, e o texto agora diz isso.
+**Ilustração e jogo.** A capa alterna entre a arte e o lobby em 3D. Os retratos abrem a ficha do golfista, que também entra na demo. A força é igual para todos. O Clube mostra capturas da pré-alfa. Sem WebGL, o elenco usa os retratos ilustrados.
+
+**Galeria.** Os seis pôsteres vêm do pacote de Instagram. As miniaturas e o primeiro pôster são carregados ao entrar na galeria. Para acrescentar uma arte, inclua a descrição em `src/galeria.js` e os pares numerados `mini-NN.webp` e `post-NN.webp` em `public/arte/`. A folha `rostos.webp` tem duas linhas, com Vexa e Tilt acima de Tia Nena e Lume. O script de retratos do jogo não altera essa pasta.
 
 **A demo é o toque.** Começar, travar a força e bater, com a volta de 750 ms do jogo. A janela de acerto é mais folgada que a real, porque é a primeira tacada de muita gente. Travar no azul leva a bola ao copo; o resto é a física que decide.
 
@@ -70,7 +72,8 @@ O script precisa de Python 3 com `numpy`, `soundfile` e `pillow`, e do `ffmpeg` 
 
 ## Verificação rápida
 
-- Passe pelas sete partes com a roda, as setas e o menu. No celular, com o dedo.
+- Passe pelas oito partes com a roda, as setas e o menu. No celular, com o dedo.
+- Abra o elenco pelos quatro retratos, alterne a capa em 3D e teste a galeria ampliada com as setas e Esc.
 - Na demo, acerte uma e erre três: cedo, tarde e com pouca força. Troque de personagem e acerte de novo.
 - Lance as cinco mágicas. Troque taco e ponto de contato.
 - No elenco, veja as duas roupas e as comemorações dos quatro.

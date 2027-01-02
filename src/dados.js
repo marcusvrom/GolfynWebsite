@@ -1,4 +1,4 @@
-export const CAPITULOS = [['inicio', 'Início'], ['talo', 'No talo'], ['magicas', 'Mágicas'], ['elenco', 'Elenco'], ['ilha', 'Ilha'], ['clube', 'Clube'], ['baixar', 'Baixar']];
+export const CAPITULOS = [['inicio', 'Início'], ['talo', 'No talo'], ['magicas', 'Mágicas'], ['elenco', 'Elenco'], ['galeria', 'Galeria'], ['ilha', 'Ilha'], ['clube', 'Clube'], ['baixar', 'Baixar']];
 // cada magica leva uma tacada que funciona na fisica do jogo: campo, taco, forca e contato
 export const MAGICAS = [
   { id: 're', nome: 'Ré', campo: 4, cor: '#3cc8f0', taco: 'f5', forca: 0.8, cx: 0, cy: 0, txt: 'Passa do buraco, patina no lugar e volta rolando. Quanto mais embaixo o toque, mais ela volta.' },
