@@ -1,6 +1,6 @@
 # Golfyn, o site
 
-A capa ilustrada dá acesso à Vexa em 3D, às tacadas mágicas e à demo solo. Na viagem pelas ilhas, a bola quica uma vez por capítulo e cai no copo no último. Three.js e Vite, sem framework de interface.
+Sete partes, uma por tela, com a cara da interface do jogo. O que aparece é o que o jogo entrega: modelos, física, mapas, som e telas vêm do GolfynGame. Three.js e Vite, sem framework de interface.
 
 ```bash
 npm install
@@ -14,7 +14,7 @@ npm run preview
 - Links em `src/config.js`. Botão sem endereço não aparece.
 - O endereço da prévia nas redes sociais vem de `SITE` em `vite.config.js`. Com domínio próprio: `SITE=https://seu.dominio/ npm run build`.
 - No GitHub: Settings, Pages, Source: GitHub Actions. Todo envio à `main` publica.
-- `…/#jogar` leva ao capítulo final, `…/#demo` abre a demo direto e `…/demo/` é a demo sozinha.
+- Cada parte tem endereço: `#inicio`, `#talo` (a demo), `#magicas`, `#elenco`, `#ilha`, `#clube`, `#baixar`. Os links antigos (`#demo`, `#jogar`, `demo/` e os outros) continuam valendo.
 
 ## Baixar e criar conta
 
@@ -28,46 +28,55 @@ npm run preview
 | `GolfynLauncher.exe` | O launcher que a pessoa baixa | `launcher/publica.sh` |
 | `novidades.json`, `destaque.jpg` | As notícias da primeira tela | Você, à mão. Até quatro linhas |
 
-Publique versão nova sempre pelo `publica.sh`: ele põe o ZIP no Release antes de o site apontar para ele. Mudou só um texto ou uma notícia? `git push` basta.
+Publique versão nova sempre pelo `publica.sh`: ele põe o ZIP no Release antes de o site apontar para ele. Mudou só um texto ou uma notícia? `git push` basta. A versão, o tamanho e a novidade que o site mostra são lidos daqui.
 
 ## Onde mexer
 
 | Quero mudar | Arquivo |
 |---|---|
-| Textos das seções | `index.html` |
+| Textos fixos das partes | `index.html` |
+| Mágicas, buracos, telas do Clube, falas do Putz | `src/dados.js` |
+| Falas, rostos e gestos de cada personagem | `src/fichas.js` |
+| Cores, tamanhos, celular | `src/estilo.css` |
+| Navegação e o que cada parte faz | `src/main.js` |
+| Cena do NO TALO | `src/talo.js` |
+| Tacada, voo e câmera | `src/jogada.js` |
 | Página de conta e download | `conta/index.html`, `src/conta.js`, `src/conta.css` |
-| Mágicas, elenco, campos, falas do Putz | `src/dados.js` |
-| Ilhas, trajetória e câmera | `src/cena.js` |
-| Laboratório do toque | `src/toque.js` |
-| Cores, tamanhos, celular | `src/estilo.css` e `src/pinball.css` |
-| Looks e mascotes | `src/elenco.js` e `public/img/pinball.webp` |
 
-`src/motor/` e `public/demo/` são **gerados** a partir do projeto do jogo. Não edite aqui: mude no jogo e rode `sh tools/sincroniza.sh caminho/do/jogo`.
+## O que vem do jogo
+
+Não edite aqui: mude no jogo e rode `sh tools/sincroniza.sh /f/GolfynGame`.
+
+| Pasta | Origem |
+|---|---|
+| `src/motor/` | Física, campos, mundo e personagem do protótipo, e o porte do shader da Unity |
+| `public/modelos/` | Os quatro personagens e a roupa do Circuito Pinball, comprimidos (até 810 KB cada) |
+| `public/telas/` | Capturas do jogo |
+| `public/som/` | Discos e efeitos |
+
+O script precisa de Python 3 com `numpy`, `soundfile` e `pillow`, e do `ffmpeg` no PATH. Para refazer os retratos do elenco, a capa de espera e a imagem das redes, rode `python3 tools/retratos.py http://localhost:5173/` com o site no ar. Ele usa o Playwright.
 
 ## Decisões
 
-**Circuito Pinball.** Capa, elenco e Clube reutilizam a mesma prancha de 1672 × 941. Se a arte mudar, ajuste as janelas e os contornos SVG em `src/elenco.js` e as colunas de `#atalhos` em `src/pinball.css`.
+**Só o que existe.** Nada de arte conceitual nem de recurso prometido. O site antigo dava poderes ao elenco; no jogo a força é a mesma para todos, e o texto agora diz isso.
 
-**Rolagem nativa por baixo.** A rolagem vertical desloca os capítulos na horizontal. Ao terminar o gesto, o conteúdo se alinha à tela. O menu inferior também abre a lista de capítulos no celular.
+**A demo é o toque.** Começar, travar a força e bater, com a volta de 750 ms do jogo. A janela de acerto é mais folgada que a real, porque é a primeira tacada de muita gente. Travar no azul leva a bola ao copo; o resto é a física que decide.
 
-**Trajetória ligada à rolagem.** Bola, câmera e balanço do taco saem de um número só (`u`, em capítulos). Voltar desfaz. Só a dança final e as fichas usam relógio.
+**NO TALO ao vivo.** A cena roda com a personagem escolhida, como no jogo. Não é vídeo.
 
-**Física de verdade no laboratório.** Os seis tacos usam o núcleo do jogo. O putter rola no green. A linha tracejada representa o contato central com o taco selecionado.
+**Rolagem nativa por baixo.** Cada tela de rolagem é uma parte. O corte inclinado acompanha o dedo entre vizinhas e dura 0,6 s quando se pula pelo menu.
 
-**Demo sob demanda.** O código da demo só baixa quando a pessoa clica. O modelo da Vexa é compartilhado com a cena do site. O botão de desafio compartilha o link para a demo solo ou permite copiá-lo.
-
-**Máquina fraca.** Se o quadro passa de 30 ms por muito tempo, a resolução cai em dois degraus. Sem WebGL 2, a página mantém a arte e oferece os vídeos no lugar da demo. Com movimento reduzido, a cena 3D só carrega se a pessoa pedir e os vídeos começam pausados.
+**Máquina fraca.** Se o quadro passa de 34 ms por muito tempo, a resolução cai em até dois degraus. Sem WebGL 2, entram imagens no lugar das cenas e um aviso no lugar da demo. Com movimento reduzido, o corte some e a mágica só voa quando a pessoa pede.
 
 ## Verificação rápida
 
-- Abra a capa e teste a alternância entre ilustração e 3D. Use a roda, as setas e o índice de capítulos.
-- Na capa, selecione cada dupla. Confira o nome, o mascote e a troca entre visual original e Circuito Pinball.
-- Em Tacos, mova o ponto de contato com o mouse ou as setas e troque de taco. Confira os gráficos e as medidas.
-- Troque as cinco mágicas, pause os vídeos e confira os dois momentos em No talo.
-- No Clube, alterne entre a praça, os looks e os tacos Pista Veloz. As imagens são conceituais; os recursos já estão na pré-alfa de PC.
+- Passe pelas sete partes com a roda, as setas e o menu. No celular, com o dedo.
+- Na demo, acerte uma e erre três: cedo, tarde e com pouca força. Troque de personagem e acerte de novo.
+- Lance as cinco mágicas. Troque taco e ponto de contato.
+- No elenco, veja as duas roupas e as comemorações dos quatro.
+- Ligue o som e troque de parte: o disco muda.
 - Em `conta/`, confira o estado do servidor, as duas abas e o download. Criar conta de verdade grava no servidor publicado.
-- Abra a demo pelo botão e pelo link compartilhado, inicie a partida e volte ao site.
 
 ## Licenças
 
-Three.js: MIT. DM Sans e DM Mono: SIL Open Font License 1.1, textos em `public/fontes/`.
+Three.js: MIT. DM Sans e DM Mono: SIL Open Font License 1.1, textos em `public/fontes/`. As outras estão em `public/licencas.txt`.

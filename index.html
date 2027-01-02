@@ -2,283 +2,143 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Golfyn | Golfe mágico nas ilhas flutuantes</title>
-    <meta
-      name="description"
-      content="Jogue a demo grátis de Golfyn no navegador. Acerte no talo com a Vexa, experimente seis tacos e descubra cinco tacadas mágicas."
-    />
-    <meta name="theme-color" content="#fff8f3" />
-    <meta property="og:title" content="Golfyn | Golfe mágico nas ilhas flutuantes" />
-    <meta property="og:description" content="Jogue a demo no navegador e tente embocar de primeira." />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Golfyn | Golfe online com magia, em ilhas no céu</title>
+    <meta name="description" content="Golfe online de anime para Windows. Escolha entre quatro personagens, acerte no talo e jogue a Ilha Arcade com até três pessoas por sala. Pré-alfa aberta." />
+    <meta name="theme-color" content="#17121f" />
+    <meta property="og:title" content="Golfyn | Golfe online com magia, em ilhas no céu" />
+    <meta property="og:description" content="Pré-alfa aberta para Windows. Ou tente o NO TALO! agora, no navegador." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%SITE%" />
-    <meta property="og:image" content="%SITE%img/pinball.webp" />
+    <meta property="og:image" content="%SITE%social.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./img/putz-ok.webp" />
     <link rel="stylesheet" href="./src/estilo.css" />
-    <link rel="stylesheet" href="./src/pinball.css" />
   </head>
-  <body class="nocomeco">
-    <a class="pula" href="#demo" data-demo>Pular para a demo</a>
-    <div id="fundo" aria-hidden="true"></div>
+  <body class="carregando">
+    <a class="pula" href="./conta/">Ir direto para o download</a>
+    <div id="fundo" aria-hidden="true"><b id="nomao"></b></div>
     <canvas id="mundo" aria-hidden="true"></canvas>
-    <canvas id="rastro" aria-hidden="true"></canvas>
-    <header>
-      <a href="#capa" id="marca" aria-label="Golfyn, voltar ao começo">
-        <img src="./img/logo.webp" alt="" />
-      </a>
-      <button id="som" aria-pressed="false" aria-label="Som do site">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor" />
-          <path class="off" d="m16 9 6 6m0-6-6 6" />
-          <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
-        </svg>
-        <span>Som off</span>
-      </button>
-      <button id="ver3d" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" />
-        </svg>
-        <span>Vexa em 3D</span>
-      </button>
-      <button data-share aria-label="Desafiar um amigo">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="18" cy="5" r="3" />
-          <circle cx="18" cy="19" r="3" />
-          <circle cx="5" cy="12" r="3" />
-          <path d="M8 10.5l7-4M8 13.5l7 4" />
-        </svg>
-        <span>Desafiar amigo</span>
-      </button>
-      <a class="bt" id="pc" href="./conta/">Baixar para PC</a>
-      <button class="vai" data-demo>Jogar demo</button>
+    <canvas id="tinta" aria-hidden="true"></canvas>
+
+    <header id="topo">
+      <a href="#inicio" id="marca" aria-label="Golfyn, voltar ao início"><img src="./img/logo.webp" alt="" width="749" height="284" /></a>
+      <button id="menu" aria-expanded="false" aria-controls="abas"><span>Início</span></button>
+      <nav id="abas" aria-label="Partes do site"></nav>
+      <button id="som" aria-pressed="false"><i aria-hidden="true"></i><span>Som desligado</span></button>
+      <a id="pega" href="./conta/">Baixar</a>
     </header>
-    <main id="tira">
-      <section id="capa">
-        <div class="arte" aria-hidden="true">
-          <i class="orbita"></i><i class="faixa"></i>
-          <i class="brilho estrela-a"></i><i class="brilho estrela-b"></i><i class="brilho estrela-c"></i>
-        </div>
-        <div class="logo">
-          <h1><img src="./img/logo.webp" alt="Golfyn" width="749" height="284" /></h1>
-          <h2>
-            Golfe mágico.
-            <em>Caos no céu!</em>
-          </h2>
-          <p>Três toques pra acertar no talo. Uma ilha inteira pra errar com estilo.</p>
-          <div class="fila">
-            <button class="vai grande" data-demo>Jogar demo</button>
-            <a class="bt" href="#magicas">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M13 2 3 14h8l-1 8 11-13h-9z" fill="currentColor" />
-              </svg>
-              Ver mágicas
+
+    <main>
+      <section id="inicio" aria-label="Início">
+        <div class="painel">
+          <div class="dentro">
+            <p class="tira"><span>Pré-alfa aberta / Windows</span></p>
+            <h1>Bora <br class="so-pc" />jogar?</h1>
+            <p class="lema">Golfe online com magia, em ilhas no céu.</p>
+            <a class="bt azul enorme" href="./conta/">Baixar o jogo</a>
+            <div class="par">
+              <a class="bt" href="#talo">Jogar a demo</a>
+              <a class="bt rosa" href="#elenco">Ver o elenco</a>
+            </div>
+            <a class="ficha" id="novidade" href="#clube">
+              <img src="./img/putz-ok.webp" alt="" width="120" height="120" />
+              <span><small>Novidade</small><strong>Temporada 01: Decolagem</strong><em>Três buracos, até três pessoas por sala e a praça aberta.</em></span>
             </a>
           </div>
-          <p class="gratis">
-            Grátis no navegador
-            <b>✦</b>
-            1 buraco
-            <b>✦</b>
-            Solo
-          </p>
         </div>
-        <div class="turma">
-          <img src="./img/pinball.webp" fetchpriority="high" width="1672" height="941"
-            alt="Vexa, Tilt, Tia Nena e Lume com os mascotes da coleção Circuito Pinball" />
-          <div id="atalhos" role="group" aria-label="Conheça cada personagem"></div>
-        </div>
-        <a class="cola" href="#toque">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7 7-7M5 12l7 7 7-7" /></svg>
-          <span class="rato">Role para tacar</span>
-          <span class="dedo">Deslize para tacar</span>
-        </a>
+        <div class="troca"><button data-troca="-1" aria-label="Personagem anterior"></button><button data-troca="1" aria-label="Próxima personagem"></button></div>
+        <p class="placa" aria-live="polite"><strong></strong><span></span></p>
       </section>
-      <section id="toque">
-        <div class="txt">
-          <h2>
-            Seis tacos.
-            <br />
-            Qual é o seu?
-          </h2>
-          <div class="papel bolsa">
-            <div class="fila" id="tacos" role="group" aria-label="Escolha um taco"></div>
-            <p id="dica" aria-live="polite"></p>
+
+      <section id="talo" aria-labelledby="h-talo">
+        <div class="chapa">
+          <h2 id="h-talo">Três toques.</h2>
+          <p>Comece. Trave a força no azul. Na volta, bata em cima do vermelho. No ponto certo, a tela inteira para por sua causa.</p>
+        </div>
+        <p class="aviso3d">Aqui você joga. Falta ligar a aceleração gráfica do navegador.</p>
+        <p class="recado" id="recado" role="status"></p>
+        <div class="putz" id="putz" aria-live="polite"><img src="./img/putz-ri.webp" alt="" width="150" height="150" /><p></p></div>
+        <div class="barra" id="barra">
+          <div class="medida" aria-hidden="true"><i class="bom"></i><i class="alvo"></i><i class="forca"></i><i class="zona"></i><i class="cursor"></i></div>
+          <div class="regua" aria-hidden="true"></div>
+          <button id="tacar">Tacar</button>
+        </div>
+      </section>
+
+      <section id="magicas" aria-labelledby="h-mag">
+        <div class="chapa">
+          <h2 id="h-mag">Cinco mágicas.</h2>
+          <p id="magT" aria-live="polite"></p>
+        </div>
+        <p class="aviso3d">Aqui a bola voa. Falta ligar a aceleração gráfica do navegador.</p>
+        <div class="bolsa" id="magB" role="group" aria-label="Tacadas mágicas"></div>
+        <p class="leitura" id="leitura" aria-hidden="true"><b></b><span></span></p>
+        <div class="taco"><button id="tacoA" aria-label="Taco anterior"></button><p aria-live="polite"><strong id="tacoC"></strong><span id="tacoN"></span></p><button id="tacoB" aria-label="Próximo taco"></button></div>
+        <div class="bater"><button class="bt ouro" id="lanca">Tacar</button><button class="bt fino" id="limpa" aria-pressed="false">Sem mágica</button></div>
+        <div class="contato"><canvas id="face" width="360" height="360" tabindex="0" role="group" aria-describedby="dica"></canvas><p id="dica">Arraste o ponto: é ali que o taco pega.</p></div>
+      </section>
+
+      <section id="elenco" aria-labelledby="h-ele">
+        <h2 id="h-ele" class="oculto">Elenco</h2>
+        <div class="bio" aria-live="polite">
+          <p class="tira"><span id="eleA"></span></p>
+          <h3 id="eleN"></h3>
+          <p id="eleQ"></p>
+          <div class="par" role="group" aria-label="Roupa" id="eleL"></div>
+          <div class="gestos" role="group" aria-label="Comemorações" id="eleG"></div>
+          <p class="miudo">Escolha pelo jeito. A força é a mesma para todos.</p>
+        </div>
+        <div class="quatro" id="eleB" role="group" aria-label="Personagens"></div>
+      </section>
+
+      <section id="ilha" aria-labelledby="h-ilha">
+        <div class="chapa larga">
+          <h2 id="h-ilha">Ilha Arcade.</h2>
+          <p>Três buracos no ar, nenhum com um jeito só de jogar. As duas linhas saem da física do jogo, na primeira tacada.</p>
+        </div>
+        <div class="legenda" id="rotas"></div>
+        <div class="buracos" id="burB" role="group" aria-label="Buracos da Ilha Arcade"></div>
+      </section>
+
+      <section id="clube" aria-labelledby="h-clube">
+        <div class="ladoa">
+          <h2 id="h-clube">Chame a turma.</h2>
+          <div class="abinhas" id="telB" role="group" aria-label="Telas do jogo"></div>
+          <p id="telT" aria-live="polite"></p>
+        </div>
+        <figure class="monitor"><img id="tela" alt="" width="1280" height="720" /><figcaption>Tela da pré-alfa</figcaption></figure>
+      </section>
+
+      <section id="baixar" aria-labelledby="h-bai">
+        <figure class="launcher"><img src="./img/launcher.webp" alt="O launcher do Golfyn, com a Vexa em cima de uma ilha flutuante" width="1180" height="740" /></figure>
+        <div class="saida">
+          <h2 id="h-bai">Sua vez.</h2>
+          <ol>
+            <li><b>Baixe o launcher.</b> Ele instala o jogo e busca só o que mudou.</li>
+            <li><b>Crie a conta.</b> Apelido e senha, sem e&#8209;mail.</li>
+            <li><b>Abra uma sala.</b> Com até três pessoas ou só você.</li>
+          </ol>
+          <a class="bt azul enorme" href="./conta/">Baixar para Windows</a>
+          <p class="miudo" id="versao">Windows 10 e 11, 64 bits</p>
+          <div class="par">
+            <a class="bt" href="#talo">Jogar a demo</a>
+            <button class="bt rosa" id="desafia">Desafiar alguém</button>
+            <a class="bt" id="lDisc" hidden>Discord</a>
+            <a class="bt" id="lSteam" hidden>Steam</a>
           </div>
-          <p class="nota" id="instrucao">Arraste o ponto vermelho na bola.</p>
-        </div>
-        <div class="lab">
-          <canvas
-            id="face"
-            width="360"
-            height="360"
-            tabindex="0"
-            role="group"
-            aria-label="Ponto de contato na bola. Use as setas."
-            aria-describedby="instrucao"
-          ></canvas>
-          <div class="voos">
-            <figure>
-              <figcaption>De lado</figcaption>
-              <canvas id="lado"></canvas>
-            </figure>
-            <figure>
-              <figcaption>De cima</figcaption>
-              <canvas id="cima"></canvas>
-            </figure>
-            <dl id="num" aria-live="polite"></dl>
-          </div>
-        </div>
-      </section>
-      <section id="magicas">
-        <div class="txt">
-          <h2>Cinco tacadas mágicas.</h2>
-          <p class="papel" id="magT" aria-live="polite"></p>
-          <div class="fila" id="magB" role="group" aria-label="Tacadas mágicas"></div>
-        </div>
-        <figure class="tela">
-          <video id="magV" muted loop playsinline preload="none"></video>
-          <figcaption>Gravado no protótipo</figcaption>
-        </figure>
-      </section>
-      <section id="talo">
-        <figure class="tela">
-          <video id="taloV" muted loop playsinline preload="none"></video>
-          <figcaption>Gravado no protótipo</figcaption>
-        </figure>
-        <div class="txt">
-          <h2>No talo!</h2>
-          <p class="papel">
-            Clique pra começar, trave a força no azul e bata na volta, bem no vermelho. Se entrar de primeira,
-            o taco da Vexa vira guitarra.
-          </p>
-          <div class="fila" id="taloB" role="group" aria-label="Qual cena ver">
-            <button data-v="talo" aria-pressed="true">No talo</button>
-            <button data-v="primeira" aria-pressed="false">De primeira</button>
-          </div>
-        </div>
-      </section>
-      <section id="elenco">
-        <div class="ficha">
-          <h2>Escolha sua lenda.</h2>
-          <div id="eleB" role="group" aria-label="Personagens"></div>
-          <div id="eleT" aria-live="polite"></div>
-          <button id="trocaLook" aria-controls="eleT retrato original">Ver original</button>
-        </div>
-        <figure class="dupla">
-          <svg id="retrato" role="img" aria-label="Visual da coleção Circuito Pinball">
-            <defs><clipPath id="recorte"><polygon /></clipPath></defs>
-            <image href="./img/pinball.webp" width="1672" height="941" clip-path="url(#recorte)" />
-          </svg>
-          <img id="original" alt="" hidden />
-        </figure>
-      </section>
-      <section id="campos">
-        <div class="txt"><h2>Quatro ilhas. Zero grama verde.</h2></div>
-        <div class="quadros" id="camB"></div>
-      </section>
-      <section id="putz">
-        <button id="putzB" aria-label="Cutucar o Putz">
-          <img src="./img/putz-ri.webp" alt="Putz, uma bola de golfe com chifres e asas" />
-        </button>
-        <div class="txt">
-          <p class="fala" id="putzF" aria-live="polite">Essa foi para outro fuso.</p>
-          <h2>Errou? O Putz viu.</h2>
-          <p class="papel">
-            Ele carrega seus tacos, avisa do vento e ri quando a bola cai do mapa. Zoa a tacada, nunca você.
-            Depois do terceiro erro seguido, para com a graça e ajuda.
-          </p>
-          <p class="nota">Cutuque o Putz.</p>
-        </div>
-      </section>
-      <section id="treino">
-        <div class="txt">
-          <p class="nota">Pré-alfa para PC</p>
-          <h2>Do lobby pro campo.</h2>
-          <div class="fila" id="clube" role="group" aria-label="Conheça os planos para o jogo">
-            <button data-arte="praca" aria-pressed="true">Praça</button>
-            <button data-arte="pinball" aria-pressed="false">Looks</button>
-            <button data-arte="veloz" aria-pressed="false">Skins de tacos</button>
-          </div>
-          <div id="planos" class="papel" aria-live="polite">
-            <p>
-              No lobby, você chama até dois amigos pra jogar três buracos. Na praça, conhece outros jogadores e
-              espia os looks da turma.
-            </p>
-            <p hidden>
-              Na coleção Circuito Pinball, cada lenda tem um visual próprio. Combine roupas,
-              acessórios e mascotes no inventário, sem mudar a força ou a precisão.
-            </p>
-            <p hidden>
-              Os seis tacos são de todo mundo. Na coleção Pista Veloz, escolha uma skin avulsa ou
-              leve o pacote com desconto. O efeito de cada taco continua igual.
-            </p>
-          </div>
-        </div>
-        <figure class="tela vitrine">
-          <img
-            id="mostra"
-            src="./img/praca.webp"
-            alt="Praça social com fliperama e loja nas ilhas flutuantes"
-            loading="lazy"
-          />
-          <figcaption>Arte conceitual</figcaption>
-        </figure>
-      </section>
-      <section id="jogar">
-        <div class="txt">
-          <h2>
-            De primeira.
-            <br />
-            Duvida?
-          </h2>
-          <p class="papel">
-            De quantas tentativas você e a Vexa precisam pra embocar de primeira na Ilha Arcade? Mande o
-            desafio pra turma e comparem os resultados.
-          </p>
-          <div class="fila">
-            <button class="vai grande" data-demo>Jogar demo</button>
-            <a class="bt" href="./conta/">Baixar para PC</a>
-            <button data-share>Desafiar amigo</button>
-            <a class="bt" id="lSteam" hidden>Lista de desejos na Steam</a>
-            <a class="bt" id="lDisc" hidden>Entrar no Discord</a>
-          </div>
-          <p class="nota">Demo solo grátis no navegador</p>
-          <p class="pe">
-            Do mesmo ateliê de
-            <a id="lDobra">DOBRA, o FPS em que tudo é papel</a>
-            .
-          </p>
+          <p class="pe">Onamori Games. Do mesmo ateliê de <a id="lDobra">DOBRA, o FPS em que tudo é papel</a>. <a href="./licencas.txt">Licenças</a></p>
         </div>
       </section>
     </main>
-    <nav id="regua" aria-label="Capítulos">
-      <button id="anterior" aria-label="Capítulo anterior">←</button>
-      <button id="mapa" aria-expanded="false" aria-controls="capitulos">Capítulos</button>
-      <ol id="capitulos"></ol>
-      <button id="proximo" aria-label="Próximo capítulo">→</button>
-    </nav>
+
+    <div id="corte" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="balao" aria-live="polite"></div>
+    <footer id="base"><span id="servidor" role="status">Golfyn em pré-alfa</span><span id="ajuda"></span><span class="passos"><button id="antes" aria-label="Parte anterior"></button><button id="depois" aria-label="Próxima parte"></button></span></footer>
     <div id="altura" aria-hidden="true"></div>
     <div id="aviso" role="status"></div>
-    <dialog id="convite" aria-label="Compartilhar desafio">
-      <form method="dialog">
-        <label>
-          Copie o link da demo
-          <input readonly />
-        </label>
-        <button>Fechar</button>
-      </form>
-    </dialog>
-    <dialog id="demo" aria-label="Demo do Golfyn">
-      <button id="fecha" aria-label="Fechar a demo">✕</button>
-      <div id="falha" class="papel" hidden>
-        <p></p>
-        <button id="alternativa">Ver as tacadas</button>
-      </div>
-      <iframe title="Demo do Golfyn" allow="fullscreen; clipboard-write; autoplay"></iframe>
-    </dialog>
-    <noscript><p class="papel">A viagem e a demo precisam de JavaScript.</p></noscript>
+    <dialog id="convite" aria-label="Compartilhar desafio"><form method="dialog"><label>Copie o link<input readonly /></label><button class="bt">Fechar</button></form></dialog>
+    <noscript><p id="semjs">O site precisa de JavaScript, mas o jogo não: <a href="./baixar/GolfynLauncher.exe">baixe o launcher</a>.</p></noscript>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

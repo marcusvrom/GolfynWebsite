@@ -46,5 +46,9 @@ mapa({nome:'Queda livre',par:3,treino:1,nivel:'Difícil',mag:'meteoro',pino:[0,1
 // buraco da demo do site: funil mais fundo e copo que perdoa velocidade. O jogo completo nao usa.
 export const DEMO=mapa({nome:'De primeira',par:3,treino:1,nivel:'Demo',mag:null,facil:1,pino:[0,118],dica:'',funis:[{x:0,z:118,r:16,g:.25,reto:1}],relevo:[{x:0,z:118,rx:42,rz:42,h:4.2}],
  zonas:[teeIlha(),tee(),ilha(0,118,31,30),Z('fairway',elipse(0,118,23,22)),Z('green',elipse(0,118,17,17))],obst:[cristal(-24,132,14),cristal(-21,136,8,1.1),cristal(24,132,14),cristal(21,136,8,1.1),cab(0,154,24,32,-3,'Fliperama gigante')]},[lojinha(-40,60,1),lojinha(40,60,1)]);
+// Lobby pessoal: ilha pequena com podio, green de enfeite e fliperamas. Ninguem joga aqui.
+export const LOBBY=mapa({nome:'Lobby',par:3,treino:1,nivel:'',mag:null,pino:[9.5,19],dica:'',relevo:[{x:8,z:28,rx:30,rz:20,h:1.4}],
+ zonas:[ilha(0,13,31,30),Z('fairway',curva([[-20,-6],[0,-11],[19,-6],[23,12],[20,32],[4,37],[-15,33],[-23,14]])),tee(0,0),Z('green',elipse(8,19.5,7,5.5,.2)),Z('areia',elipse(-15,8,3.5,5.5,.3)),Z('areia',elipse(20,13,2.6,4.6,-.2))],
+ obst:[cab(-1.5,30,5.6,9.2,0,'Fliperama'),cab(-11,27,5.2,8.4,0,'Fliperama'),cab(17.5,30,6.2,10.2,0,'Fliperama'),cristal(4.6,33,6.5,1),cristal(6.6,34,4,.7),cristal(24,26,8,1.2),cristal(-20,20,9,1.3),cristal(-22,16,5,.8)]},[lojinha(-30,74,1.1,3),lojinha(10,104,1.5,5),lojinha(40,78,1.3,-2),lojinha(66,110,1.4,8),lojinha(-70,50,1,-2)]);
 export const RODADA=[0,1,2],TREINO=[3,4,5,6,7];
 export{mapa,ilha,lojinha,rota,tee,teeIlha,cab,cristal,Z};
