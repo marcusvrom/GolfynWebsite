@@ -10,10 +10,11 @@
     <meta property="og:description" content="Pré-alfa aberta para Windows. Ou tente o NO TALO! agora, no navegador." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="%SITE%" />
-    <meta property="og:image" content="%SITE%social.jpg" />
+    <meta property="og:image" content="%SITE%arte/capa.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./img/putz-ok.webp" />
     <link rel="stylesheet" href="./src/estilo.css" />
+    <link rel="stylesheet" href="./src/arte.css" />
   </head>
   <body class="carregando">
     <a class="pula" href="./conta/">Ir direto para o download</a>
@@ -31,21 +32,32 @@
 
     <main>
       <section id="inicio" aria-label="Início">
+        <img class="capa-arte" src="./arte/capa.webp" srcset="./arte/capa-p.webp 900w, ./arte/capa.webp 1536w"
+          sizes="(max-width: 900px) 100vw, 64vw" width="1536" height="1024" fetchpriority="high"
+          alt="Vexa mostra a bola, Tilt e Lume encaram a câmera e Tia Nena faz um V diante da ilha violeta." />
         <div class="painel">
           <div class="dentro">
             <p class="tira"><span>Pré-alfa aberta / Windows</span></p>
-            <h1>Bora <br class="so-pc" />jogar?</h1>
-            <p class="lema">Golfe online com magia, em ilhas no céu.</p>
-            <a class="bt azul enorme" href="./conta/">Baixar o jogo</a>
+            <h1><img src="./img/logo.webp" alt="Golfyn" width="749" height="284" /></h1>
+            <p class="lema">Golfe online com magia em ilhas flutuantes.</p>
+            <a class="bt azul enorme" href="./conta/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
+              Baixar para Windows
+            </a>
             <div class="par">
               <a class="bt" href="#talo">Jogar a demo</a>
-              <a class="bt rosa" href="#elenco">Ver o elenco</a>
+              <a class="bt rosa" href="#galeria">Galeria</a>
             </div>
             <a class="ficha" id="novidade" href="#clube">
               <img src="./img/putz-ok.webp" alt="" width="120" height="120" />
               <span><small>Novidade</small><strong>Temporada 01: Decolagem</strong><em>Três buracos, até três pessoas por sala e a praça aberta.</em></span>
             </a>
           </div>
+        </div>
+        <button id="modoCapa" aria-pressed="false">Ver em 3D</button>
+        <div class="escolha">
+          <p>Escolha seu golfista</p>
+          <div id="atalhos" role="group" aria-label="Abrir no elenco"></div>
         </div>
         <div class="troca"><button data-troca="-1" aria-label="Personagem anterior"></button><button data-troca="1" aria-label="Próxima personagem"></button></div>
         <p class="placa" aria-live="polite"><strong></strong><span></span></p>
@@ -81,6 +93,7 @@
 
       <section id="elenco" aria-labelledby="h-ele">
         <h2 id="h-ele" class="oculto">Elenco</h2>
+        <div id="rostoGrande" class="retrato" aria-hidden="true"></div>
         <div class="bio" aria-live="polite">
           <p class="tira"><span id="eleA"></span></p>
           <h3 id="eleN"></h3>
@@ -90,6 +103,22 @@
           <p class="miudo">Escolha pelo jeito. A força é a mesma para todos.</p>
         </div>
         <div class="quatro" id="eleB" role="group" aria-label="Personagens"></div>
+      </section>
+
+      <section id="galeria" aria-labelledby="h-galeria">
+        <div class="album">
+          <h2 id="h-galeria">Fora do campo</h2>
+          <div id="miniaturas" role="group" aria-label="Pôsteres do Golfyn"></div>
+          <div class="folhear">
+            <button data-passo="-1" aria-label="Pôster anterior">←</button>
+            <p aria-live="polite"><small id="numero"></small><strong id="tituloArte"></strong></p>
+            <button data-passo="1" aria-label="Próximo pôster">→</button>
+          </div>
+        </div>
+        <button id="ampliar" aria-haspopup="dialog">
+          <img id="poster" width="1080" height="1350" alt="" />
+          <span>Ampliar <b aria-hidden="true">↗</b></span>
+        </button>
       </section>
 
       <section id="ilha" aria-labelledby="h-ilha">
@@ -137,6 +166,12 @@
     <footer id="base"><span id="servidor" role="status">Golfyn em pré-alfa</span><span id="ajuda"></span><span class="passos"><button id="antes" aria-label="Parte anterior"></button><button id="depois" aria-label="Próxima parte"></button></span></footer>
     <div id="altura" aria-hidden="true"></div>
     <div id="aviso" role="status"></div>
+    <dialog id="zoom" aria-label="Pôster ampliado">
+      <img alt="" />
+      <form method="dialog"><button aria-label="Fechar pôster" autofocus>✕</button></form>
+      <button data-passo="-1" aria-label="Pôster anterior">←</button>
+      <button data-passo="1" aria-label="Próximo pôster">→</button>
+    </dialog>
     <dialog id="convite" aria-label="Compartilhar desafio"><form method="dialog"><label>Copie o link<input readonly /></label><button class="bt">Fechar</button></form></dialog>
     <noscript><p id="semjs">O site precisa de JavaScript, mas o jogo não: <a href="./baixar/GolfynLauncher.exe">baixe o launcher</a>.</p></noscript>
     <script type="module" src="./src/main.js"></script>
